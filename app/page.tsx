@@ -6,7 +6,7 @@ import { MdEmail } from "react-icons/md";
 const projects = [
   {
     title: "Nginx AI Guard",
-    subtitle: "AI-Assisted Threat Detection & Response System",
+    subtitle: "Personal prototype for Nginx log monitoring",
     description:
       "A Python-based security tool that monitors Nginx access logs in real time, identifies suspicious traffic patterns, and supports automated response using rule-based and AI-assisted threat scoring.",
     highlights: [
@@ -38,13 +38,13 @@ const projects = [
 const experience = [
   {
     company: "Orange Business Services",
-    role: "Technical Consultant",
+    role: "Level 2 Enterprise Support",
     period: "January 2019 – November 2022",
     points: [
-      "Provided Level 2 enterprise support across cloud, voice, network, and collaboration environments.",
-      "Managed incidents, problems, and changes using ServiceNow while supporting SLA compliance.",
-      "Performed root cause analysis across Cisco CUCM, Microsoft Teams, and collaboration platforms.",
-      "Monitored infrastructure using SolarWinds and coordinated with global engineering teams.",
+      "Troubleshot enterprise calling and connectivity issues, including Microsoft Teams Phone, Cisco Unified Communications Manager (CUCM), and voice gateways.",
+      "Triaged incidents and service requests in ServiceNow, documented troubleshooting and change activity, and tracked open tickets against service-level targets.",
+      "Investigated recurring voice and collaboration issues, documented findings, and escalated complex cases to Level 3 engineers and vendors.",
+      "Reviewed SolarWinds alerts for voice gateways and kept customers informed about impact, next steps, and progress toward restoring service.",
     ],
   },
   {
@@ -82,35 +82,28 @@ const skills = [
   },
 ];
 
-const statusItems = [
-  "Enterprise IT Operations",
-  "Cloud Infrastructure",
-  "Incident Management",
-  "Monitoring & Automation",
-  "AI-Assisted Systems",
+const supportAreas = [
+  "Incident triage and SLA tracking",
+  "Teams Phone and Cisco VoIP",
+  "Voice gateway monitoring",
+  "Engineering and vendor escalations",
 ];
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#020617] text-slate-100">
-      <div className="pointer-events-none fixed inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,rgba(34,211,238,0.34),transparent_26%),radial-gradient(circle_at_82%_18%,rgba(167,139,250,0.24),transparent_28%),radial-gradient(circle_at_52%_88%,rgba(52,211,153,0.18),transparent_30%)]" />
-        <div className="absolute inset-0 opacity-[0.12] bg-[linear-gradient(to_right,rgba(148,163,184,0.22)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.22)_1px,transparent_1px)] bg-[size:44px_44px]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#020617]/35 via-[#020617]/82 to-[#020617]" />
-      </div>
-
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#020617]/75 backdrop-blur-xl">
+    <main className="min-h-screen overflow-x-hidden bg-slate-50 text-slate-900">
+      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
           <a href="#" className="group">
-            <p className="text-lg font-bold tracking-tight text-white">
+            <p className="text-lg font-bold tracking-tight text-slate-900">
               Dinkar Pai
             </p>
-            <p className="text-xs uppercase tracking-[0.25em] text-cyan-300/80">
-              Cloud • AI • IT Systems
+            <p className="text-xs uppercase tracking-[0.25em] text-teal-800">
+              IT Support & Operations
             </p>
           </a>
 
-          <nav className="hidden items-center gap-7 text-sm text-slate-300 md:flex">
+          <nav className="hidden items-center gap-7 text-sm text-slate-700 md:flex">
             {[
               "About",
               "Experience",
@@ -122,7 +115,7 @@ export default function Home() {
               <a
                 key={item}
                 href={`#${item.toLowerCase()}`}
-                className="transition hover:text-cyan-300"
+                className="transition hover:text-teal-900"
               >
                 {item}
               </a>
@@ -131,57 +124,58 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 pb-20 pt-24 md:grid-cols-[1.15fr_0.85fr] md:pb-28 md:pt-32">
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 pb-12 pt-12 md:grid-cols-[1.15fr_0.85fr] md:pb-16 md:pt-20">
         <div>
           <div className="mb-6 flex flex-wrap gap-3">
             {[
-              "4+ Years Enterprise Experience",
+              "Nearly 4 Years of Enterprise Support",
               "Azure Certified",
               "Toronto, Canada",
             ].map((badge) => (
               <span
                 key={badge}
-                className="rounded-full border border-cyan-300/25 bg-cyan-300/10 px-4 py-2 text-sm text-cyan-200"
+                className="rounded-full border border-teal-200 bg-teal-50 px-4 py-2 text-sm text-teal-800"
               >
                 {badge}
               </span>
             ))}
           </div>
 
-          <h1 className="max-w-5xl text-5xl font-black leading-[0.95] tracking-tight text-white md:text-7xl lg:text-8xl">
-            Cloud. AI.
+          <h1 className="max-w-5xl text-4xl font-extrabold leading-none tracking-tight text-slate-900 sm:text-5xl lg:text-7xl">
+            Level 2 IT Support
             <br />
-            <span className="bg-gradient-to-r from-cyan-300 via-emerald-300 to-violet-300 bg-clip-text text-transparent">
-              Production Systems.
+            <span className="text-teal-800">
+              & Operations
             </span>
           </h1>
 
-          <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-300 md:text-xl md:leading-9">
-            Building and supporting enterprise-grade systems that are reliable,
-            secure, scalable, and built for real-world operations.
+          <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-700 md:text-xl md:leading-9">
+            I spent nearly four years supporting Orange Business Services customers,
+            troubleshooting voice and connectivity issues, tracking incidents in
+            ServiceNow, and coordinating with engineers through resolution.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-4">
             <a
+              href="/Dinkar_Pai_Portfolio_Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-3 rounded-2xl bg-teal-700 px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-teal-800"
+            >
+              <FaFilePdf size={18} />
+              View Résumé
+            </a>
+
+            <a
               href="#projects"
-              className="rounded-2xl bg-cyan-300 px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-cyan-950/40 transition hover:-translate-y-0.5 hover:bg-cyan-200"
+              className="rounded-2xl border border-teal-200 bg-teal-50 px-6 py-3 font-semibold text-teal-800 transition hover:-translate-y-0.5 hover:bg-teal-100"
             >
               View Projects
             </a>
 
             <a
-              href="/DPNewMainRESUME2026.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-3 rounded-2xl border border-violet-300/25 bg-violet-300/10 px-6 py-3 font-semibold text-violet-200 backdrop-blur transition hover:-translate-y-0.5 hover:bg-violet-300/20"
-            >
-              <FaFilePdf size={18} />
-              View Resume
-            </a>
-
-            <a
               href="#contact"
-              className="rounded-2xl border border-white/10 px-6 py-3 font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-emerald-300/40 hover:bg-emerald-300/10"
+              className="rounded-2xl border border-slate-200 px-6 py-3 font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-teal-400 hover:bg-teal-50"
             >
               Contact Me
             </a>
@@ -189,61 +183,52 @@ export default function Home() {
         </div>
 
         <div className="relative">
-          <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-r from-cyan-300/10 via-violet-300/10 to-emerald-300/10 blur-3xl" />
 
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/70 shadow-2xl shadow-cyan-950/30 backdrop-blur-xl">
-            <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-6 py-4">
-              <div className="flex gap-2">
-                <span className="h-3 w-3 rounded-full bg-red-400" />
-                <span className="h-3 w-3 rounded-full bg-yellow-400" />
-                <span className="h-3 w-3 rounded-full bg-emerald-400" />
-              </div>
-              <p className="text-xs uppercase tracking-[0.25em] text-slate-400">
-                System Status
+          <div className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm backdrop-blur-xl">
+            <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-6 py-4">
+              <p className="text-xs uppercase tracking-[0.25em] text-slate-600">
+                Support Experience
               </p>
             </div>
 
             <div className="space-y-5 p-6">
-              <div className="rounded-2xl border border-cyan-300/20 bg-cyan-300/10 p-5">
-                <p className="text-sm uppercase tracking-[0.22em] text-cyan-300">
+              <div className="rounded-2xl border border-teal-200 bg-teal-50 p-5">
+                <p className="text-sm uppercase tracking-[0.22em] text-teal-800">
                   Profile
                 </p>
-                <p className="mt-3 text-2xl font-bold text-white">
-                  Cloud, AI & IT Systems Professional
+                <p className="mt-3 text-2xl font-bold text-slate-900">
+                  Enterprise Voice & Collaboration
                 </p>
-                <p className="mt-3 text-sm leading-6 text-slate-300">
-                  Enterprise support background with cloud computing,
-                  monitoring, automation, and AI project experience.
+                <p className="mt-3 text-sm leading-6 text-slate-700">
+                  ServiceNow ticket triage, SolarWinds monitoring, and customer
+                  updates throughout troubleshooting and escalation.
                 </p>
               </div>
 
               <div className="grid gap-3">
-                {statusItems.map((item) => (
+                {supportAreas.map((item) => (
                   <div
                     key={item}
-                    className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3"
+                    className="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3"
                   >
-                    <span className="text-sm text-slate-300">{item}</span>
-                    <span className="rounded-full bg-emerald-300/10 px-3 py-1 text-xs font-semibold text-emerald-300">
-                      ACTIVE
-                    </span>
+                    <span className="text-sm text-slate-700">{item}</span>
                   </div>
                 ))}
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 {[
-                  ["4+", "Years Experience"],
+                  ["L2", "Enterprise Support"],
                   ["AZ-900", "Azure Certified"],
                   ["2", "Featured Projects"],
                   ["GBC", "Cloud + AI"],
                 ].map(([value, label]) => (
                   <div
                     key={label}
-                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+                    className="rounded-2xl border border-slate-200 bg-slate-50 p-4"
                   >
-                    <p className="text-2xl font-bold text-white">{value}</p>
-                    <p className="mt-1 text-xs text-slate-400">{label}</p>
+                    <p className="text-2xl font-bold text-slate-900">{value}</p>
+                    <p className="mt-1 text-xs text-slate-600">{label}</p>
                   </div>
                 ))}
               </div>
@@ -253,58 +238,59 @@ export default function Home() {
       </section>
 
       <section id="about" className="mx-auto max-w-7xl px-6 py-14">
-        <div className="grid gap-8 rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 backdrop-blur-xl md:grid-cols-[0.4fr_1fr] md:p-10">
+        <div className="grid gap-8 rounded-[2rem] border border-slate-200 bg-white p-8 backdrop-blur-xl md:grid-cols-[0.4fr_1fr] md:p-10">
           <div>
-            <p className="text-sm uppercase tracking-[0.25em] text-cyan-300">
+            <p className="text-sm uppercase tracking-[0.25em] text-teal-800">
               About
             </p>
-            <h2 className="mt-3 text-3xl font-bold text-white">
-              Enterprise support with a cloud and AI edge.
+            <h2 className="mt-3 text-3xl font-bold text-slate-900">
+              Enterprise IT support
             </h2>
           </div>
 
-          <p className="text-lg leading-8 text-slate-300 md:text-justify">
-            IT Operations professional with 4+ years of enterprise experience,
-            combining cloud infrastructure knowledge with postgraduate training
-            in Cloud Computing and Artificial Intelligence to build reliable,
-            production-ready systems.
+          <p className="text-lg leading-8 text-slate-700 md:text-justify">
+            My background is in enterprise IT support: assessing incident impact,
+            documenting what I find, and keeping customers informed while technical
+            teams work toward a fix. My postgraduate studies in Cloud Computing and
+            Artificial Intelligence gave me a chance to apply that same approach
+            to projects in deployment, reporting, and automation.
           </p>
         </div>
       </section>
 
       <section id="experience" className="mx-auto max-w-7xl px-6 py-14">
         <div className="mb-8">
-          <p className="text-sm uppercase tracking-[0.25em] text-emerald-300">
+          <p className="text-sm uppercase tracking-[0.25em] text-teal-800">
             Experience
           </p>
-          <h2 className="mt-3 text-4xl font-bold text-white">
-            Enterprise and AI-focused work
+          <h2 className="mt-3 text-4xl font-bold text-slate-900">
+            Professional Experience
           </h2>
         </div>
 
         <div className="relative grid gap-6">
-          <div className="absolute left-5 top-6 hidden h-[calc(100%-3rem)] w-px bg-gradient-to-b from-emerald-300 via-cyan-300 to-violet-300 md:block" />
+          <div className="absolute left-5 top-6 hidden h-[calc(100%-3rem)] w-px bg-gradient-to-b from-teal-400 via-teal-200 to-slate-200 md:block" />
 
           {experience.map((job) => (
             <article
               key={job.company}
-              className="relative rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 backdrop-blur-xl transition hover:-translate-y-1 hover:border-cyan-300/30 md:ml-12"
+              className="relative rounded-[2rem] border border-slate-200 bg-white p-8 backdrop-blur-xl transition hover:-translate-y-1 hover:border-teal-400 md:ml-12"
             >
-              <div className="absolute -left-[3.25rem] top-8 hidden h-4 w-4 rounded-full border border-white/20 bg-emerald-300 shadow-lg shadow-emerald-950/40 md:block" />
+              <div className="absolute -left-[3.25rem] top-8 hidden h-4 w-4 rounded-full border border-teal-200 bg-teal-700 shadow-sm md:block" />
 
               <div className="grid gap-6 md:grid-cols-[0.35fr_1fr]">
                 <div>
-                  <p className="text-sm text-slate-400">{job.period}</p>
-                  <h3 className="mt-3 text-2xl font-bold text-white">
+                  <p className="text-sm text-slate-600">{job.period}</p>
+                  <h3 className="mt-3 text-2xl font-bold text-slate-900">
                     {job.company}
                   </h3>
-                  <p className="mt-2 text-cyan-300">{job.role}</p>
+                  <p className="mt-2 text-teal-800">{job.role}</p>
                 </div>
 
-                <ul className="space-y-3 text-slate-300">
+                <ul className="space-y-3 text-slate-700">
                   {job.points.map((point) => (
                     <li key={point} className="leading-7">
-                      <span className="mr-2 text-emerald-300">✓</span>
+                      <span className="mr-2 text-teal-800">✓</span>
                       {point}
                     </li>
                   ))}
@@ -317,34 +303,33 @@ export default function Home() {
 
       <section id="projects" className="mx-auto max-w-7xl px-6 py-14">
         <div className="mb-8">
-          <p className="text-sm uppercase tracking-[0.25em] text-violet-300">
+          <p className="text-sm uppercase tracking-[0.25em] text-teal-800">
             Projects
           </p>
-          <h2 className="mt-3 text-4xl font-bold text-white">
-            Selected technical work
+          <h2 className="mt-3 text-4xl font-bold text-slate-900">
+            Reporting, automation, and data analysis
           </h2>
         </div>
 
         <div className="grid gap-6">
-          <article className="relative overflow-hidden rounded-[2rem] border border-violet-300/20 bg-gradient-to-br from-cyan-300/10 via-white/[0.04] to-violet-300/10 p-8 shadow-2xl shadow-violet-950/20 backdrop-blur-xl md:p-10">
-            <div className="absolute right-0 top-0 h-64 w-64 rounded-full bg-violet-300/10 blur-3xl" />
+          <article className="relative overflow-hidden rounded-[2rem] border border-teal-200 bg-gradient-to-br from-teal-50 via-white to-white p-8 shadow-sm backdrop-blur-xl md:p-10">
 
             <div className="relative grid gap-8 md:grid-cols-[1fr_0.45fr]">
-              <div className="flex h-full min-h-[420px] flex-col justify-between">
+              <div className="flex h-full flex-col justify-between gap-8">
                 <div>
-                  <span className="w-fit rounded-full border border-violet-300/30 bg-violet-300/10 px-4 py-2 text-sm font-semibold text-violet-200">
+                  <span className="w-fit rounded-full border border-teal-200 bg-teal-50 px-4 py-2 text-sm font-semibold text-teal-800">
                     Featured Project
                   </span>
 
-                  <h3 className="mt-6 text-3xl font-bold text-white md:text-5xl">
+                  <h3 className="mt-6 text-3xl font-bold text-slate-900 md:text-5xl">
                     {projects[0].title}
                   </h3>
 
-                  <p className="mt-3 text-lg text-cyan-200">
+                  <p className="mt-3 text-lg text-teal-800">
                     {projects[0].subtitle}
                   </p>
 
-                  <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300 md:text-justify">
+                  <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-700 md:text-justify">
                     {projects[0].description}
                   </p>
 
@@ -352,7 +337,7 @@ export default function Home() {
                     {projects[0].tech.map((item) => (
                       <span
                         key={item}
-                        className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-sm text-slate-300"
+                        className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-sm text-slate-700"
                       >
                         {item}
                       </span>
@@ -364,15 +349,15 @@ export default function Home() {
                   href={projects[0].github}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex w-fit items-center gap-3 rounded-2xl bg-cyan-300 px-5 py-3 font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-cyan-200"
+                  className="inline-flex w-fit items-center gap-3 rounded-2xl bg-teal-700 px-5 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-teal-800"
                 >
                   <FaGithub size={18} />
                   View GitHub Project
                 </a>
               </div>
 
-              <div className="rounded-[1.5rem] border border-white/10 bg-slate-950/50 p-5">
-                <p className="mb-4 text-sm uppercase tracking-[0.22em] text-emerald-300">
+              <div className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5">
+                <p className="mb-4 text-sm uppercase tracking-[0.22em] text-teal-800">
                   Capabilities
                 </p>
 
@@ -380,7 +365,7 @@ export default function Home() {
                   {projects[0].highlights.map((item) => (
                     <div
                       key={item}
-                      className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-slate-300"
+                      className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700"
                     >
                       ✓ {item}
                     </div>
@@ -390,21 +375,21 @@ export default function Home() {
             </div>
           </article>
 
-          <article className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 backdrop-blur-xl transition hover:-translate-y-1 hover:border-cyan-300/30 md:p-10">
+          <article className="rounded-[2rem] border border-slate-200 bg-white p-8 backdrop-blur-xl transition hover:-translate-y-1 hover:border-teal-400 md:p-10">
             <div className="grid gap-8 md:grid-cols-[1fr_0.45fr]">
               <div className="flex h-full min-h-[420px] flex-col justify-between">
                 <div>
-                  <span className="w-fit rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-sm font-semibold text-slate-300">
+                  <span className="w-fit rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700">
                     Machine Learning Project
                   </span>
 
-                  <h3 className="mt-6 text-3xl font-bold text-white">
+                  <h3 className="mt-6 text-3xl font-bold text-slate-900">
                     {projects[1].title}
                   </h3>
 
-                  <p className="mt-3 text-cyan-200">{projects[1].subtitle}</p>
+                  <p className="mt-3 text-teal-800">{projects[1].subtitle}</p>
 
-                  <p className="mt-5 max-w-3xl leading-7 text-slate-300 md:text-justify">
+                  <p className="mt-5 max-w-3xl leading-7 text-slate-700 md:text-justify">
                     {projects[1].description}
                   </p>
 
@@ -412,7 +397,7 @@ export default function Home() {
                     {projects[1].tech.map((item) => (
                       <span
                         key={item}
-                        className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-sm text-slate-300"
+                        className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-sm text-slate-700"
                       >
                         {item}
                       </span>
@@ -424,15 +409,15 @@ export default function Home() {
                   href={projects[1].github}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex w-fit items-center gap-3 rounded-2xl border border-violet-300/30 bg-violet-300/10 px-5 py-3 font-semibold text-violet-200 transition hover:-translate-y-0.5 hover:bg-violet-300/20"
+                  className="inline-flex w-fit items-center gap-3 rounded-2xl border border-teal-200 bg-teal-50 px-5 py-3 font-semibold text-teal-800 transition hover:-translate-y-0.5 hover:bg-teal-100"
                 >
                   <FaGithub size={18} />
                   View Project
                 </a>
               </div>
 
-              <div className="rounded-[1.5rem] border border-white/10 bg-slate-950/40 p-5">
-                <p className="mb-4 text-sm uppercase tracking-[0.22em] text-emerald-300">
+              <div className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5">
+                <p className="mb-4 text-sm uppercase tracking-[0.22em] text-teal-800">
                   Workflow
                 </p>
 
@@ -440,7 +425,7 @@ export default function Home() {
                   {projects[1].highlights.map((item) => (
                     <div
                       key={item}
-                      className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-slate-300"
+                      className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700"
                     >
                       ✓ {item}
                     </div>
@@ -453,37 +438,37 @@ export default function Home() {
       </section>
 
       <section id="resume" className="mx-auto max-w-7xl px-6 py-14">
-        <div className="rounded-[2rem] border border-white/10 bg-gradient-to-r from-white/[0.05] via-cyan-300/[0.07] to-violet-300/[0.08] p-8 backdrop-blur-xl md:p-10">
+        <div className="rounded-[2rem] border border-slate-200 bg-gradient-to-r from-white via-teal-50 to-white p-8 backdrop-blur-xl md:p-10">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
             <div>
-              <p className="text-sm uppercase tracking-[0.25em] text-cyan-300">
+              <p className="text-sm uppercase tracking-[0.25em] text-teal-800">
                 Resume
               </p>
-              <h2 className="mt-3 text-4xl font-bold text-white">
+              <h2 className="mt-3 text-4xl font-bold text-slate-900">
                 Experience, projects, and technical background.
               </h2>
-              <p className="mt-4 max-w-2xl leading-7 text-slate-300 md:text-justify">
-                Microsoft Certified: Azure Fundamentals. View or download my
-                resume for cloud support, IT operations, AI projects, and
-                production-focused systems experience.
+              <p className="mt-4 max-w-2xl leading-7 text-slate-700 md:text-justify">
+                View or download my résumé for more on Level 2 enterprise
+                support, incident management, voice troubleshooting, and
+                technical projects.
               </p>
             </div>
 
             <div className="flex flex-wrap gap-4">
               <a
-                href="/DPNewMainRESUME2026.pdf"
+                href="/Dinkar_Pai_Portfolio_Resume.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/10"
+                className="inline-flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-6 py-3 font-semibold text-slate-900 transition hover:-translate-y-0.5 hover:bg-slate-50"
               >
                 <FaFilePdf size={18} />
-                View Resume
+                View Résumé
               </a>
 
               <a
-                href="/DPNewMainRESUME2026.pdf"
+                href="/Dinkar_Pai_Portfolio_Resume.pdf"
                 download
-                className="inline-flex items-center gap-3 rounded-2xl bg-cyan-300 px-6 py-3 font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-cyan-200"
+                className="inline-flex items-center gap-3 rounded-2xl bg-teal-700 px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-teal-800"
               >
                 <FaFilePdf size={18} />
                 Download
@@ -495,10 +480,10 @@ export default function Home() {
 
       <section id="skills" className="mx-auto max-w-7xl px-6 py-14">
         <div className="mb-8">
-          <p className="text-sm uppercase tracking-[0.25em] text-emerald-300">
+          <p className="text-sm uppercase tracking-[0.25em] text-teal-800">
             Skills
           </p>
-          <h2 className="mt-3 text-4xl font-bold text-white">
+          <h2 className="mt-3 text-4xl font-bold text-slate-900">
             Technical toolkit
           </h2>
         </div>
@@ -507,15 +492,15 @@ export default function Home() {
           {skills.map((group) => (
             <div
               key={group.category}
-              className="grid gap-4 rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-5 backdrop-blur-xl transition hover:border-emerald-300/30 md:grid-cols-[0.32fr_1fr] md:items-center"
+              className="grid gap-4 rounded-[1.5rem] border border-slate-200 bg-white p-5 backdrop-blur-xl transition hover:border-teal-400 md:grid-cols-[0.32fr_1fr] md:items-center"
             >
-              <h3 className="font-semibold text-white">{group.category}</h3>
+              <h3 className="font-semibold text-slate-900">{group.category}</h3>
 
               <div className="flex flex-wrap gap-2">
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-white/10 bg-slate-950/40 px-3 py-1 text-sm text-slate-300"
+                    className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm text-slate-700"
                   >
                     {item}
                   </span>
@@ -527,12 +512,12 @@ export default function Home() {
       </section>
 
       <section id="contact" className="mx-auto max-w-7xl px-6 py-14">
-        <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 backdrop-blur-xl md:p-10">
+        <div className="rounded-[2rem] border border-slate-200 bg-white p-8 backdrop-blur-xl md:p-10">
           <div className="mb-8">
-            <p className="text-sm uppercase tracking-[0.25em] text-cyan-300">
+            <p className="text-sm uppercase tracking-[0.25em] text-teal-800">
               Contact
             </p>
-            <h2 className="mt-3 text-4xl font-bold text-white">
+            <h2 className="mt-3 text-4xl font-bold text-slate-900">
               Let’s connect.
             </h2>
           </div>
@@ -540,33 +525,33 @@ export default function Home() {
           <div className="grid gap-5 md:grid-cols-3">
             <a
               href="mailto:pai24rohit@gmail.com"
-              className="group rounded-[1.5rem] border border-white/10 bg-slate-950/40 p-6 transition hover:-translate-y-1 hover:border-cyan-300/30 hover:bg-cyan-300/10"
+              className="group rounded-[1.5rem] border border-slate-200 bg-slate-50 p-6 transition hover:-translate-y-1 hover:border-teal-400 hover:bg-teal-50"
             >
-              <MdEmail size={30} className="text-cyan-300" />
-              <p className="mt-4 text-lg font-semibold text-white">Email</p>
-              <p className="mt-1 text-sm text-slate-400">Send me a message</p>
+              <MdEmail size={30} className="text-teal-800" />
+              <p className="mt-4 text-lg font-semibold text-slate-900">Email</p>
+              <p className="mt-1 text-sm text-slate-600">Send me a message</p>
             </a>
 
             <a
               href="https://www.linkedin.com/in/dinkarnpai/"
               target="_blank"
               rel="noreferrer"
-              className="group rounded-[1.5rem] border border-white/10 bg-slate-950/40 p-6 transition hover:-translate-y-1 hover:border-violet-300/30 hover:bg-violet-300/10"
+              className="group rounded-[1.5rem] border border-slate-200 bg-slate-50 p-6 transition hover:-translate-y-1 hover:border-teal-400 hover:bg-teal-50"
             >
-              <FaLinkedin size={30} className="text-violet-300" />
-              <p className="mt-4 text-lg font-semibold text-white">LinkedIn</p>
-              <p className="mt-1 text-sm text-slate-400">View my profile</p>
+              <FaLinkedin size={30} className="text-teal-800" />
+              <p className="mt-4 text-lg font-semibold text-slate-900">LinkedIn</p>
+              <p className="mt-1 text-sm text-slate-600">View my profile</p>
             </a>
 
             <a
               href="https://github.com/Dinkarpai"
               target="_blank"
               rel="noreferrer"
-              className="group rounded-[1.5rem] border border-white/10 bg-slate-950/40 p-6 transition hover:-translate-y-1 hover:border-emerald-300/30 hover:bg-emerald-300/10"
+              className="group rounded-[1.5rem] border border-slate-200 bg-slate-50 p-6 transition hover:-translate-y-1 hover:border-teal-400 hover:bg-teal-50"
             >
-              <FaGithub size={30} className="text-emerald-300" />
-              <p className="mt-4 text-lg font-semibold text-white">GitHub</p>
-              <p className="mt-1 text-sm text-slate-400">
+              <FaGithub size={30} className="text-teal-800" />
+              <p className="mt-4 text-lg font-semibold text-slate-900">GitHub</p>
+              <p className="mt-1 text-sm text-slate-600">
                 View my repositories
               </p>
             </a>
@@ -574,8 +559,8 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-7 text-sm text-slate-400 md:flex-row md:items-center md:justify-between">
+      <footer className="border-t border-slate-200">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-7 text-sm text-slate-600 md:flex-row md:items-center md:justify-between">
           <p>© 2026 Dinkar Pai</p>
           <p>Designed & built by Dinkar Pai.</p>
         </div>

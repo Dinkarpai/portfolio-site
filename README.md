@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dinkar Pai | Level 2 IT Support & Operations
 
-## Getting Started
+[View my portfolio and résumé](https://dinkarpai.vercel.app)
 
-First, run the development server:
+I’m an IT support professional based in Toronto. I spent nearly four years supporting Orange Business Services customers, troubleshooting voice and connectivity issues, tracking incidents in ServiceNow, and monitoring voice gateways with SolarWinds.
+
+## Projects
+
+- [Nginx AI Guard](https://github.com/Dinkarpai/nginx-ai-guard): A personal Python prototype for monitoring Nginx access logs and flagging suspicious traffic.
+- [News Sentiment Analysis](https://github.com/Dinkarpai/news-sentiment-analysis-logictic-regmodel): A Python project that uses logistic regression to classify sentiment in news text.
+
+## Run locally
+
+Built with Next.js and Tailwind CSS, and hosted on Vercel.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000). The homepage is in `app/page.tsx`, global styles are in `app/globals.css`, and the public résumé PDF is in `public/`.

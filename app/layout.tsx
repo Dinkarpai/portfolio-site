@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Dinkar Pai | Cloud, AI & IT Systems",
+  title: "Dinkar Pai | Level 2 IT Support & Operations",
   description:
-    "IT Operations professional with 4+ years of enterprise experience, combining cloud infrastructure knowledge with postgraduate training in Cloud Computing and Artificial Intelligence to build reliable, production-ready systems.",
+  "Toronto-based Level 2 IT support professional with nearly four years supporting Orange Business Services customers. Experienced in ServiceNow incident management, SolarWinds monitoring, and troubleshooting Microsoft Teams Phone and Cisco VoIP.",
   icons: {
     icon: "/dp-favicon.svg",
   },
