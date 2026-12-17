@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { FaArrowRight, FaFilePdf, FaGithub, FaLinkedin } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 
@@ -62,7 +65,121 @@ const contact = [
   { label: "GitHub", href: "https://github.com/Dinkarpai", Icon: FaGithub },
 ];
 
+const motionCss = `/* Page-specific motion: works without CSS scroll timelines. */
+#main.product-motion > section[aria-labelledby="hero-title"] > div,
+#main.product-motion > section[aria-labelledby="hero-title"] > div > *,
+#main.product-motion > section[aria-labelledby="hero-title"] > aside,
+#main.product-motion :is(#experience article, #projects article, #contact > div),
+#main.product-motion #experience article > span {
+  animation: none;
+}
+
+#main.product-motion #experience > .motion-track::before {
+  content: none;
+}
+
+.motion-track .motion-track-fill {
+  position: absolute;
+  inset: 0 auto 0 -2px;
+  width: 2px;
+  background: var(--blue, #2547d9);
+  pointer-events: none;
+  transform-origin: top;
+  transform: scaleY(var(--track-progress, 0));
+}
+
+@keyframes product-headline-in {
+  from { opacity: 0; transform: translateY(24px) scale(.98); filter: blur(5px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes product-card-in {
+  from { opacity: .15; translate: 0 34px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes product-marker-in {
+  0% { transform: scale(.75); box-shadow: 0 0 0 0 #354ddb55; }
+  45% { transform: scale(1.35); box-shadow: 0 0 0 8px #354ddb28; }
+  100% { transform: scale(1); box-shadow: 0 0 0 4px #354ddb18; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #main.product-motion > section[aria-labelledby="hero-title"] > div > *,
+  #main.product-motion > section[aria-labelledby="hero-title"] > aside {
+    animation: product-headline-in 800ms cubic-bezier(.16,1,.3,1) var(--intro-delay, 0ms) both;
+  }
+
+  #main.product-motion #hero-title { --intro-delay: 100ms; }
+  #main.product-motion #hero-title + p { --intro-delay: 210ms; }
+  #main.product-motion #hero-title + p + div { --intro-delay: 320ms; }
+  #main.product-motion > section[aria-labelledby="hero-title"] > aside { --intro-delay: 360ms; }
+
+  .motion-track .motion-track-fill {
+    transition: transform 850ms cubic-bezier(.22,.8,.3,1);
+  }
+
+  #main.product-motion :is(#experience, #education, #projects) [data-motion-item][data-seen="true"] {
+    animation: product-card-in 750ms cubic-bezier(.16,1,.3,1) var(--motion-delay, 0ms) both;
+  }
+
+  #main.product-motion #experience article[data-seen="true"] > span {
+    background: var(--blue, #2547d9);
+    animation: product-marker-in 680ms 160ms cubic-bezier(.16,1,.3,1) both;
+  }
+}`;
+
+function usePortfolioMotion() {
+  const mainRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const main = mainRef.current;
+    if (!main || !("IntersectionObserver" in window)) return;
+
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (preference.matches) return;
+
+    const track = main.querySelector<HTMLElement>(".motion-track");
+    const roles = Array.from(main.querySelectorAll<HTMLElement>("#experience article"));
+    const items = main.querySelectorAll<HTMLElement>("[data-motion-item]");
+    let activeRole = -1;
+
+    function updateTrack() {
+      if (!track || activeRole < 0 || !track.clientHeight) return;
+      const marker = roles[activeRole]?.querySelector("span[aria-hidden]");
+      if (!marker) return;
+      const bounds = marker.getBoundingClientRect();
+      const distance = bounds.top + bounds.height / 2 - track.getBoundingClientRect().top;
+      const progress = activeRole === roles.length - 1 ? 1 : Math.max(0, Math.min(1, distance / track.clientHeight));
+      track.style.setProperty("--track-progress", String(progress));
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (preference.matches) return;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const item = entry.target as HTMLElement;
+        item.dataset.seen = "true";
+        activeRole = Math.max(activeRole, roles.indexOf(item));
+        observer.unobserve(item);
+      }
+      updateTrack();
+    }, { threshold: 0.2, rootMargin: "0px 0px -5% 0px" });
+
+    items.forEach((item) => observer.observe(item));
+    window.addEventListener("resize", updateTrack);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateTrack);
+    };
+  }, []);
+
+  return mainRef;
+}
+
 export default function Home() {
+  const mainRef = usePortfolioMotion();
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:p-3">
@@ -87,7 +204,8 @@ export default function Home() {
         </div>
       </header>
 
-      <main id="main" className="mx-auto max-w-6xl px-5 sm:px-8">
+      <main id="main" ref={mainRef} className="product-motion mx-auto max-w-6xl px-5 sm:px-8">
+        <style>{motionCss}</style>
         <section aria-labelledby="hero-title" className="grid gap-4 py-8 sm:py-12 lg:grid-cols-[1.55fr_1fr]">
           <div className="flex min-w-0 flex-col justify-center rounded-[1.75rem] bg-teal-50 p-6 ring-1 ring-inset ring-teal-100 sm:p-10">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-800">
@@ -137,9 +255,10 @@ export default function Home() {
           <div className="mb-6">
             <h2 id="experience-title" className="text-3xl font-bold tracking-tight sm:text-4xl">Experience</h2>
           </div>
-          <div className="border-l-2 border-teal-200 pl-5 sm:pl-7">
+          <div className="motion-track relative border-l-2 border-teal-200 pl-5 sm:pl-7">
+            <span aria-hidden="true" className="motion-track-fill" />
             {work.map((job, index) => (
-              <article key={job.title} className={index === 0 ? "relative pb-7" : "relative border-t border-slate-200 py-7 last:pb-0"}>
+              <article key={job.title} data-motion-item className={index === 0 ? "relative pb-7" : "relative border-t border-slate-200 py-7 last:pb-0"}>
                 <span aria-hidden="true" className={index === 0 ? "absolute top-1.5 -left-[1.66rem] size-3 rounded-full bg-teal-700 sm:-left-[2.16rem]" : "absolute top-8.5 -left-[1.66rem] size-3 rounded-full border-2 border-teal-700 bg-slate-50 sm:-left-[2.16rem]"} />
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <p className="text-xs font-bold uppercase tracking-[0.13em] text-teal-800">{job.label}</p>
@@ -156,22 +275,22 @@ export default function Home() {
         <section id="education" aria-labelledby="education-title" className="border-t border-slate-200 py-10 sm:py-12">
           <h2 id="education-title" className="text-3xl font-bold tracking-tight sm:text-4xl">Education &amp; Certification</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <article className="rounded-2xl border border-slate-200 bg-white p-6">
+            <article data-motion-item className="rounded-2xl border border-slate-200 bg-white p-6">
               <p className="text-xs font-bold uppercase tracking-[0.13em] text-blue-800">Postgraduate Diploma</p>
               <h3 className="mt-3 text-xl font-bold tracking-tight">Cloud Computing</h3>
               <p className="mt-2 text-sm text-slate-700">George Brown College · 2023</p>
             </article>
-            <article className="rounded-2xl border border-slate-200 bg-white p-6">
+            <article data-motion-item className="rounded-2xl border border-slate-200 bg-white p-6">
               <p className="text-xs font-bold uppercase tracking-[0.13em] text-blue-800">Postgraduate Diploma</p>
               <h3 className="mt-3 text-xl font-bold tracking-tight">Applied Artificial Intelligence</h3>
               <p className="mt-2 text-sm text-slate-700">George Brown College · 2025</p>
             </article>
-            <article className="rounded-2xl border border-slate-200 bg-white p-6">
+            <article data-motion-item className="rounded-2xl border border-slate-200 bg-white p-6">
               <p className="text-xs font-bold uppercase tracking-[0.13em] text-blue-800">Bachelor of Engineering</p>
               <h3 className="mt-3 text-xl font-bold tracking-tight">Electronics &amp; Telecommunications</h3>
               <p className="mt-2 text-sm text-slate-700">University of Mumbai · 2018</p>
             </article>
-            <article className="rounded-2xl border border-slate-200 bg-blue-50 p-6">
+            <article data-motion-item className="rounded-2xl border border-slate-200 bg-blue-50 p-6">
               <p className="text-xs font-bold uppercase tracking-[0.13em] text-blue-800">Microsoft Certification</p>
               <h3 className="mt-3 text-xl font-bold tracking-tight">Azure Fundamentals</h3>
               <p className="mt-2 text-sm text-slate-700">AZ-900</p>
@@ -183,7 +302,7 @@ export default function Home() {
           <h2 id="projects-title" className="text-3xl font-bold tracking-tight sm:text-4xl">Projects</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {projects.map((project, index) => (
-              <article key={project.title} className={index === 0 ? "flex flex-col rounded-3xl border border-teal-200 bg-teal-50 p-6 sm:p-8" : "flex flex-col rounded-3xl border border-slate-200 bg-white p-6 sm:p-8"}>
+              <article key={project.title} data-motion-item style={{ "--motion-delay": index ? "110ms" : "0ms" } as React.CSSProperties} className={index === 0 ? "flex flex-col rounded-3xl border border-teal-200 bg-teal-50 p-6 sm:p-8" : "flex flex-col rounded-3xl border border-slate-200 bg-white p-6 sm:p-8"}>
                 <div className="flex items-center justify-between gap-3 border-b border-teal-900/15 pb-4">
                   <p className="text-xs font-bold uppercase tracking-[0.13em] text-teal-800">{project.type}</p>
                   <span aria-hidden="true" className="text-3xl font-bold tracking-tight text-teal-800">{project.number}</span>
