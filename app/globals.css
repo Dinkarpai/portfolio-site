@@ -277,4 +277,57 @@ footer a {
     }
   }
 }
+
+/* Experience timeline motion */
+@keyframes experience-track-fill {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes experience-marker {
+  0% {
+    background-color: #f5f7ff;
+    box-shadow: 0 0 0 0 rgb(77 100 228 / 30%);
+  }
+  55% {
+    background-color: #475ddb;
+    box-shadow: 0 0 0 6px rgb(77 100 228 / 18%);
+  }
+  100% {
+    background-color: #475ddb;
+    box-shadow: 0 0 0 3px rgb(77 100 228 / 10%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (view-timeline-name: --experience-track) {
+    #experience > div:nth-child(2) {
+      position: relative;
+      view-timeline-name: --experience-track;
+    }
+
+    #experience > div:nth-child(2)::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 -2px;
+      width: 2px;
+      background: #475ddb;
+      transform-origin: top;
+      pointer-events: none;
+      animation: experience-track-fill linear both;
+      animation-timeline: --experience-track;
+      animation-range: entry 5% exit 40%;
+    }
+
+    #experience article {
+      view-timeline-name: --experience-role;
+    }
+
+    #experience article > span[aria-hidden="true"] {
+      animation: experience-marker linear both;
+      animation-timeline: --experience-role;
+      animation-range: entry 10% cover 32%;
+    }
+  }
+}
 }
