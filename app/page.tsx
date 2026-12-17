@@ -4,6 +4,7 @@ import { MdEmail } from "react-icons/md";
 const resume = "/Dinkar_Pai_Portfolio_Resume.pdf";
 const links = [
   { label: "Experience", href: "#experience" },
+  { label: "Education", href: "#education" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
@@ -15,7 +16,7 @@ const work = [
     title: "Level 2 Enterprise Support",
     company: "Supporting Orange Business Services customers",
     description:
-      "Troubleshot voice and connectivity issues across Microsoft Teams Phone, Cisco CUCM, and voice gateways. Triaged incidents and requests in ServiceNow, documented changes, and tracked tickets against service-level targets. Used SolarWinds to investigate gateway alerts and coordinated escalations with engineers and vendors while keeping customers updated.",
+      "Provided Level 2 support for enterprise voice and collaboration services, including Microsoft Teams Phone and Cisco CUCM. When a customer reported a calling or connectivity issue, I checked the affected users or sites, reviewed voice gateway alerts in SolarWinds, and recorded the findings in ServiceNow. I tracked incidents and change records against service-level targets, passed complex cases to Level 3 engineers or vendors with clear troubleshooting notes, and kept customers informed through service restoration.",
   },
   {
     label: "AI co-op",
@@ -23,7 +24,7 @@ const work = [
     title: "AI Analysis Intern",
     company: "Semper8 International",
     description:
-      "Helped evaluate a sentiment analysis proof of concept, reviewed model outputs, and prepared visual summaries of the findings.",
+      "Used Python and SQL to prepare data for a sentiment analysis proof of concept. I reviewed how the model classified text, documented what I found during testing, and summarized the results in visuals so the team could see where the approach worked and where it needed more testing.",
   },
   {
     label: "Customer-facing experience",
@@ -31,7 +32,7 @@ const work = [
     title: "Concessions Attendant",
     company: "Maple Leaf Sports & Entertainment",
     description:
-      "Serve guests during busy games and events, resolve routine concerns, and coordinate with teammates to keep orders accurate and lines moving.",
+      "Serve guests during busy games and events, process transactions, and resolve routine order or service concerns. During rushes, I coordinate with teammates on orders and restocking to keep lines moving while maintaining order accuracy and an organized stand.",
   },
 ];
 
@@ -97,6 +98,9 @@ export default function Home() {
             </h1>
             <p className="mt-5 max-w-[48ch] leading-7 text-slate-700">
               I spent nearly four years supporting Orange Business Services customers, troubleshooting enterprise voice and connectivity issues and working with engineers to restore service.
+              <span className="mt-4 block text-sm leading-6 font-medium text-slate-700">
+                Postgraduate studies in Cloud Computing and Applied Artificial Intelligence at George Brown College.
+              </span>
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
               <a href={resume} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-teal-800 px-4 py-3 text-sm font-semibold text-white hover:bg-teal-900">
@@ -149,6 +153,32 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="education" aria-labelledby="education-title" className="border-t border-slate-200 py-10 sm:py-12">
+          <h2 id="education-title" className="text-3xl font-bold tracking-tight sm:text-4xl">Education &amp; Certification</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <article className="rounded-2xl border border-slate-200 bg-white p-6">
+              <p className="text-xs font-bold uppercase tracking-[0.13em] text-blue-800">Postgraduate Diploma</p>
+              <h3 className="mt-3 text-xl font-bold tracking-tight">Cloud Computing</h3>
+              <p className="mt-2 text-sm text-slate-700">George Brown College · 2023</p>
+            </article>
+            <article className="rounded-2xl border border-slate-200 bg-white p-6">
+              <p className="text-xs font-bold uppercase tracking-[0.13em] text-blue-800">Postgraduate Diploma</p>
+              <h3 className="mt-3 text-xl font-bold tracking-tight">Applied Artificial Intelligence</h3>
+              <p className="mt-2 text-sm text-slate-700">George Brown College · 2025</p>
+            </article>
+            <article className="rounded-2xl border border-slate-200 bg-white p-6">
+              <p className="text-xs font-bold uppercase tracking-[0.13em] text-blue-800">Bachelor of Engineering</p>
+              <h3 className="mt-3 text-xl font-bold tracking-tight">Electronics &amp; Telecommunications</h3>
+              <p className="mt-2 text-sm text-slate-700">University of Mumbai · 2018</p>
+            </article>
+            <article className="rounded-2xl border border-slate-200 bg-blue-50 p-6">
+              <p className="text-xs font-bold uppercase tracking-[0.13em] text-blue-800">Microsoft Certification</p>
+              <h3 className="mt-3 text-xl font-bold tracking-tight">Azure Fundamentals</h3>
+              <p className="mt-2 text-sm text-slate-700">AZ-900</p>
+            </article>
+          </div>
+        </section>
+
         <section id="projects" aria-labelledby="projects-title" className="border-t border-slate-200 py-10 sm:py-12">
           <h2 id="projects-title" className="text-3xl font-bold tracking-tight sm:text-4xl">Projects</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -173,13 +203,11 @@ export default function Home() {
 
         <section id="contact" aria-labelledby="contact-title" className="grid gap-8 rounded-[1.75rem] border border-slate-200 bg-white p-6 sm:p-8 md:grid-cols-2">
           <div>
-            <h2 className="text-xl font-bold tracking-tight">Education &amp; Certification</h2>
-            <p className="mt-3 leading-7 text-slate-700">Postgraduate studies in Cloud Computing and Artificial Intelligence, George Brown College</p>
-            <p className="mt-2 text-sm font-semibold text-teal-800">Microsoft Certified: Azure Fundamentals (AZ-900)</p>
+            <h2 id="contact-title" className="text-xl font-bold tracking-tight">Contact</h2>
+            <p className="mt-2 text-sm text-slate-700">Toronto, Ontario</p>
           </div>
           <div>
-            <h2 id="contact-title" className="text-xl font-bold tracking-tight">Contact</h2>
-            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+            <div className="flex flex-wrap gap-x-5 gap-y-1 md:justify-end">
               {contact.map(({ label, href, Icon }) => (
                 <a key={label} href={href} className="inline-flex items-center gap-2 py-2 text-sm font-semibold text-teal-900 hover:underline">
                   <Icon aria-hidden="true" /> {label}
