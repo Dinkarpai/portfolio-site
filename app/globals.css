@@ -225,4 +225,56 @@ footer a {
     transition: none;
     transform: none !important;
   }
+
+/* Product-style motion */
+@keyframes portfolio-rise {
+  from { opacity: .45; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes portfolio-reveal {
+  from { opacity: .55; translate: 0 22px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #main > section[aria-labelledby="hero-title"] > div {
+    animation: none;
+  }
+
+  #main > section[aria-labelledby="hero-title"] > div > * {
+    animation: portfolio-rise 650ms cubic-bezier(.2,.75,.25,1) var(--enter-delay, 0ms) both;
+  }
+
+  #hero-title { --enter-delay: 110ms; }
+  #hero-title + p { --enter-delay: 220ms; }
+  #hero-title + p + div { --enter-delay: 330ms; }
+
+  #main > section[aria-labelledby="hero-title"] > aside {
+    animation: portfolio-rise 760ms 170ms cubic-bezier(.2,.75,.25,1) both;
+  }
+
+  #main a svg {
+    transition: transform 200ms ease;
+  }
+
+  #main a:hover svg,
+  #main a:focus-visible svg {
+    transform: translateX(3px);
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 25%) {
+    #experience article,
+    #projects article,
+    #contact > div {
+      animation: portfolio-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+
+    #projects article:nth-child(2) {
+      animation-range: entry 5% cover 32%;
+    }
+  }
+}
 }
