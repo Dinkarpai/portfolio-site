@@ -3,21 +3,10 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Dinkar Pai | Level 2 IT Support & Operations",
-  description:
-  "Toronto-based Level 2 IT support professional with nearly four years supporting Orange Business Services customers. Experienced in ServiceNow incident management, SolarWinds monitoring, and troubleshooting Microsoft Teams Phone and Cisco VoIP.",
-  icons: {
-    icon: "/dp-favicon.svg",
-  },
+  description: "Toronto-based IT operations professional with nearly four years of enterprise support experience, Microsoft Azure Fundamentals certification and postgraduate studies in Cloud Computing and Applied Artificial Intelligence.",
+  icons: { icon: "/dp-favicon.svg" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en">
-      <body>{children}</body>
-    </html>
-  );
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en"><body>{children}</body></html>;
 }
