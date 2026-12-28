@@ -1,25 +1,60 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { FaArrowRight, FaGithub, FaLinkedin, FaFilePdf } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 
 const resume = "/Dinkar_Pai_Portfolio_Resume.pdf";
 const github = "https://github.com/Dinkarpai";
 const linkedIn = "https://www.linkedin.com/in/dinkarnpai/";
-const sampleLogs = [
-  ["09:00:01", "INFO", "Application started"],
-  ["09:01:12", "WARNING", "Disk usage at 80%"],
-  ["09:02:45", "ERROR", "Database connection failed"],
-  ["09:03:10", "INFO", "Retrying connection"],
-  ["09:04:33", "ERROR", "Database connection failed"],
-  ["09:05:20", "WARNING", "High memory usage"],
-  ["09:06:00", "INFO", "User login successful"],
-  ["09:07:18", "ERROR", "API timeout occurred"],
-  ["09:08:40", "INFO", "Scheduled task completed"],
-] as const;
-type Filter = "ALL" | "INFO" | "WARNING" | "ERROR";
-const filters: Filter[] = ["ALL", "INFO", "WARNING", "ERROR"];
+type Evidence = { label: string; src: string; width: number; height: number; alt: string; caption: string };
+const featuredProjects = [
+  {
+    id: "ai-incident-analyzer",
+    category: "IT OPERATIONS · APPLIED AI",
+    title: "AI Incident Log Analyzer",
+    description: "Built and tested a machine learning prototype for incident triage. It classifies technical incident descriptions, estimates impact and severity, assigns a suggested priority, and retrieves relevant resolution suggestions. The application supports individual incidents, CSV batches and visual reporting.",
+    highlights: ["FastAPI and Streamlit communicate over a Docker Compose network.", "Model training runs during the container build; the backend health check gates startup.", "Single and batch incident analysis tested with sample data."],
+    tags: ["Python", "FastAPI", "Streamlit", "Scikit-learn", "Docker Compose"],
+    repo: github + "/AI-incident-analyser",
+    note: "Locally tested prototype · predictions require human review.",
+    evidence: [
+      { label: "Single incident", src: "/projects/incident-analyzer-single.png", width: 1440, height: 1000, alt: "Actual Streamlit incident analysis with severity, priority, impact estimates and model confidence.", caption: "Actual application screenshot · sample incident classification and resolution." },
+      { label: "Batch analysis", src: "/projects/incident-analyzer-batch.png", width: 1440, height: 1000, alt: "Actual Streamlit CSV incident batch analysis and prediction results.", caption: "CSV batch processing with sample incidents." },
+      { label: "Charts", src: "/projects/incident-analyzer-charts.png", width: 1440, height: 1000, alt: "Actual charts displaying incident categories, severity and priorities.", caption: "Incident patterns visualized using sample data." }
+    ]
+  },
+  {
+    id: "cloud-application-deployment",
+    category: "CLOUD COMPUTING · HANDS-ON DEPLOYMENT",
+    title: "Cloud Application Deployment",
+    description: "Recreated my postgraduate cloud deployment project by building two versioned Docker images and running a containerized HTTP status application on an AWS EC2-hosted K3s Kubernetes cluster. Configured network access, readiness and liveness probes, and a NodePort Service for two application replicas.",
+    highlights: ["Successfully rolled out release 2.0 on EC2 after diagnosing memory pressure and resizing the instance.", "Verified pod-level recovery by deleting one replica and observing automatic replacement.", "Documented repeatable deployment, testing and resource cleanup."],
+    tags: ["AWS EC2", "Docker", "Kubernetes / K3s", "Linux", "kubectl"],
+    repo: github + "/aws-docker-kubernetes-lab",
+    note: "Verified personal lab inspired by college coursework · single node, not EKS or production HA.",
+    evidence: [
+      { label: "Live release 2.0", src: "/projects/cloud-release.png", width: 2048, height: 1023, alt: "Deployed Cloud Service Status webpage on EC2 showing release 2.0, live pod name and uptime.", caption: "Actual EC2-hosted application, after successful rollout." },
+      { label: "Pod recovery", src: "/projects/cloud-pod-recovery.png", width: 1312, height: 406, alt: "kubectl terminal output showing a deleted application pod and its healthy replacement.", caption: "Controlled pod replacement; two replicas returned to Running." },
+      { label: "Service", src: "/projects/cloud-service.png", width: 1378, height: 192, alt: "Kubernetes Service output showing NodePort mapping 80 to 30080.", caption: "Actual Kubernetes Service configuration." }
+    ]
+  },
+  {
+    id: "financial-news-sentiment",
+    category: "APPLIED AI · NATURAL LANGUAGE PROCESSING",
+    title: "Financial News Sentiment Analysis",
+    description: "Trained a logistic regression model to classify financial news headlines as positive, neutral or negative. Used TF-IDF text features and class weighting, then evaluated classification results with a validation confusion matrix and class distribution plots.",
+    highlights: ["Prepared text features from a public financial news sentiment dataset.", "Compared predicted labels with validation labels to identify classification errors.", "Visualized class imbalance and model performance as part of the evaluation."],
+    tags: ["Python", "NLP", "TF-IDF", "Logistic Regression", "Matplotlib"],
+    repo: github + "/news-sentiment-analysis-logictic-regmodel",
+    note: "Machine learning experiment · evaluation plots from the repository.",
+    evidence: [
+      { label: "Confusion matrix", src: "/projects/sentiment-confusion-matrix.png", width: 800, height: 600, alt: "Actual validation confusion matrix heatmap with three numerical sentiment labels.", caption: "Original validation confusion matrix from the project repository." },
+      { label: "Class distribution", src: "/projects/sentiment-class-distribution.png", width: 800, height: 600, alt: "Original financial news sentiment class distribution chart.", caption: "Original class distribution plot used to examine data balance." }
+    ]
+  }
+] satisfies Array<{ id: string; category: string; title: string; description: string; highlights: string[]; tags: string[]; repo: string; note: string; evidence: Evidence[] }>;
 const roles = [
   {
     date: "2019 – 2022", category: "ENTERPRISE TECHNOLOGY", title: "Level 2 Enterprise Support", organization: "Supporting Orange Business Services customers",
@@ -68,23 +103,19 @@ function Tags({ items }: { items: string[] }) {
 function External({ href, children }: { href: string; children: React.ReactNode }) {
   return <a className="text-link" href={href} target="_blank" rel="noreferrer">{children}<FaArrowRight aria-hidden="true" /></a>;
 }
-function LogDemo() {
-  const [filter, setFilter] = useState<Filter>("ALL");
-  const rows = sampleLogs.filter(row => filter === "ALL" || row[1] === filter);
+function ProjectEvidence({ evidence, projectTitle }: { evidence: Evidence[]; projectTitle: string }) {
+  const [active, setActive] = useState(0);
+  const item = evidence[active];
   return (
-    <div className="log-demo" aria-label="Interactive sample log viewer">
-      <div className="log-head"><span><i className="live-dot" /> Log analyzer</span><span className="small-label">SAMPLE DATA</span></div>
-      <div className="log-stats">
-        {(["INFO", "WARNING", "ERROR"] as const).map(level => <div key={level} className="log-stat"><span className={"severity " + level.toLowerCase()}>{level}</span><strong>{sampleLogs.filter(row => row[1] === level).length}</strong></div>)}
+    <div className="evidence-panel" aria-label={projectTitle + " project evidence"}>
+      <div className="evidence-header"><span><i className="live-dot"/> Project evidence</span><span className="small-label">REAL OUTPUT</span></div>
+      <div className="evidence-tabs" aria-label="Select screenshot">
+        {evidence.map((entry, index) => <button type="button" key={entry.label} aria-pressed={index === active} onClick={() => setActive(index)}>{entry.label}</button>)}
       </div>
-      <div className="filter-row" aria-label="Filter by severity">
-        {filters.map(level => <button key={level} type="button" aria-pressed={filter === level} onClick={() => setFilter(level)}>{level === "ALL" ? "All logs" : level}</button>)}
-      </div>
-      <div className="log-table" aria-live="polite">
-        <div className="log-caption">{rows.length} of {sampleLogs.length} records · 23 Mar 2026</div>
-        {rows.map(([time, severity, message]) => <div className="log-row" key={time}><time>{time}</time><span className={"severity " + severity.toLowerCase()}>{severity}</span><span>{message}</span></div>)}
-      </div>
-      <div className="log-foot"><span>Top error: <b>Database connection failed ×2</b></span><a href={github + "/log-file-analyzer-python/blob/main/output/log_summary.csv"} target="_blank" rel="noreferrer">View CSV ↗</a></div>
+      <a className="evidence-image" href={item.src} target="_blank" rel="noreferrer" aria-label={"Open full-size " + item.label}>
+        <Image key={item.src} src={item.src} width={item.width} height={item.height} alt={item.alt} unoptimized />
+      </a>
+      <div className="evidence-caption" aria-live="polite"><span>{item.caption}</span><a href={item.src} target="_blank" rel="noreferrer">Full size ↗</a></div>
     </div>
   );
 }
@@ -153,18 +184,21 @@ export default function Home() {
         </section>
 
         <section id="projects" className="section" aria-labelledby="projects-title">
-          <div className="section-head" data-reveal><div><p className="eyebrow">01 / PROJECTS</p><h2 id="projects-title">Built for operational problems.</h2></div><p>Personal and academic work that connects troubleshooting, software, cloud and data. Demonstrations use sample data, not customer information.</p></div>
-          <article className="feature-card" data-reveal>
-            <div className="feature-copy"><span className="category">FEATURED · PERSONAL PROTOTYPE</span><h3>AI Incident Log Analyzer</h3><p>Explores how machine learning and similarity-based retrieval can support incident triage: classify issues, estimate severity and impact, and suggest a priority and possible resolution.</p><Tags items={["Python", "FastAPI", "Streamlit", "Scikit-learn", "Dockerfile"]}/><div className="project-links"><External href={github + "/AI-incident-analyser"}>View source</External><span className="project-note">Prototype; not a production system.</span></div></div>
-            <div className="incident-preview"><div className="preview-head"><span><i className="live-dot"/> Example incident</span><span className="mini-pill">Illustrative</span></div><div className="sample-input"><span>INPUT · SAMPLE</span><p>Multiple users cannot access payroll and HR applications after an SSO outage.</p></div><div className="incident-output"><div><span>Category</span><b>Authentication</b></div><div><span>Impact</span><b>Multiple users</b></div><div><span>Severity</span><b>High</b></div><div><span>Suggested priority</span><b className="priority">P2</b></div></div><p className="resolution"><b>Suggested next step</b><br/>Restore SSO service and validate identity provider.</p><small>Example from project documentation; not a live prediction.</small></div>
-          </article>
-          <article className="feature-card log-feature" data-reveal><div className="feature-copy"><span className="category">IT OPERATIONS · INTERACTIVE SAMPLE</span><h3>Python Log File Analyzer</h3><p>Parses application logs, counts records by severity, identifies repeated error messages and exports a CSV summary. Try filtering the actual sample records from my repository.</p><Tags items={["Python", "Regular expressions", "CSV", "Log analysis"]}/><External href={github + "/log-file-analyzer-python"}>View source</External></div><LogDemo/></article>
-          <div className="project-grid">
-            <article className="project-card" data-reveal><div className="project-visual api-visual"><span className="small-label">API ENDPOINTS · REPOSITORY</span><div><b className="method post">POST</b><code>/tickets</code><span>Create</span></div><div><b className="method get">GET</b><code>/tickets</code><span>List</span></div><div><b className="method put">PUT</b><code>/tickets/&#123;ticket_id&#125;</code><span>Update</span></div><div><b className="method delete">DELETE</b><code>/tickets/&#123;ticket_id&#125;</code><span>Delete</span></div></div><span className="category">BACKEND · ITSM WORKFLOW</span><h3>Incident Ticket Tracker API</h3><p>A FastAPI and SQLite prototype for creating, viewing, updating and deleting support tickets. The API captures status, priority and assignment; Swagger UI supports local testing.</p><Tags items={["FastAPI", "SQLite", "Pydantic", "REST API"]}/><External href={github+"/incident-ticket-tracker-api"}>View source</External></article>
-            <article className="project-card" data-reveal><div className="project-visual reporting-visual"><span className="small-label">ILLUSTRATIVE REPORT · NOT LIVE DATA</span><div className="report-bars" aria-hidden="true">{[["Access",62],["Network",84],["Voice",45],["App",70]].map(([label,value])=><div key={label}><span>{label}</span><i style={{"--width":value+"%"} as React.CSSProperties}/></div>)}</div><div className="report-footer">Ticket categories · sample visualization</div></div><span className="category">OPERATIONS REPORTING</span><h3>Power BI Incident Dashboard</h3><p>Built measures and visuals to summarize incident volumes and recurring ticket patterns. The illustration shows how incident categories could be visualized, rather than a screenshot of the original report.</p><Tags items={["Power BI", "Incident reporting", "Data visualization"]}/></article>
-            <article className="project-card" data-reveal><div className="project-visual cloud-visual"><span className="small-label">ACADEMIC DEPLOYMENT</span><div className="cloud-flow"><span>AWS</span><i>→</i><span>Docker</span><i>→</i><span>Kubernetes</span></div><div className="deployment-line"><i className="live-dot"/> Container deployment · configuration checks</div></div><span className="category">CLOUD COMPUTING · COLLEGE PROJECT</span><h3>Cloud Application Deployment</h3><p>Deployed and validated a containerized web application using AWS, Docker and Kubernetes; investigated configuration issues and documented setup and troubleshooting steps.</p><Tags items={["AWS", "Docker", "Kubernetes", "Linux"]}/></article>
-            <article className="project-card" data-reveal><div className="project-visual guard-visual"><span className="small-label">LOG MONITORING · DRY-RUN MODE</span><div className="guard-row"><span>01</span> Nginx access log</div><div className="guard-row"><span>02</span> Rule and AI classification</div><div className="guard-row"><span>03</span> Inspect detection</div></div><span className="category">SECURITY MONITORING · PROTOTYPE</span><h3>Nginx AI Guard</h3><p>A Python prototype for monitoring Nginx access logs and identifying suspicious requests. Dry-run mode enables inspection of detections without blocking traffic.</p><Tags items={["Python", "Nginx", "Log monitoring"]}/><External href={github+"/nginx-ai-guard"}>View source</External></article>
-          </div>
+          <div className="section-head" data-reveal><div><p className="eyebrow">01 / PROJECTS</p><h2 id="projects-title">Three projects. Three disciplines.</h2></div><p>A focused selection of projects connecting enterprise support, cloud infrastructure and applied machine learning. Explore actual application screenshots and evaluation results.</p></div>
+          {featuredProjects.map((project, index) => (
+            <article className="feature-card featured-project" key={project.id} id={project.id} data-reveal>
+              <div className="feature-copy">
+                <span className="category">{String(index + 1).padStart(2, "0")} / {project.category}</span>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <ul className="project-highlights">{project.highlights.map(item => <li key={item}>{item}</li>)}</ul>
+                <Tags items={project.tags}/>
+                <div className="project-links"><a className="button secondary project-source" href={project.repo} target="_blank" rel="noreferrer"><FaGithub aria-hidden="true"/> GitHub repository <FaArrowRight aria-hidden="true"/></a></div>
+                <p className="project-note project-disclaimer">{project.note}</p>
+              </div>
+              <ProjectEvidence evidence={project.evidence} projectTitle={project.title}/>
+            </article>
+          ))}
           <div className="more-projects"><External href={github}>Explore all GitHub repositories</External></div>
         </section>
 
