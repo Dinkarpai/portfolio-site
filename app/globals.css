@@ -273,3 +273,49 @@ nav a:hover, .hero-links a:hover, .site-footer a:hover { color: var(--blue); }
 .evidence-caption a { flex-shrink: 0; color: var(--blue-dark); font-weight: 800; }
 @media (max-width: 640px) { .evidence-panel { padding: 10px; } .evidence-caption { flex-wrap: wrap; } .evidence-image { aspect-ratio: 4/3; } }
 @media (prefers-reduced-motion: reduce) { .evidence-tabs button,.evidence-image img { transition: none; } }
+
+/* Language control and repeatable, restrained motion. */
+.nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.language-switch { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.language-switch button { padding: 5px 9px; min-width: 34px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 800; line-height: 1.45; transition: color .18s, background .18s; }
+.language-switch button[aria-pressed="true"] { color: white; background: var(--blue-dark); }
+.language-switch button:hover:not([aria-pressed="true"]) { background: #edf2ff; color: var(--blue-dark); }
+.nav-cta { white-space: nowrap; }
+.workflow-step b { overflow-wrap: anywhere; }
+.role-card, .skill-card, .education-card, .feature-card { transition: border-color .25s, box-shadow .25s, transform .25s; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .role-card:hover, .skill-card:hover, .education-card:hover, .feature-card:hover { border-color: #b3c3f3; box-shadow: 0 18px 40px -26px #294db05c; transform: translateY(-3px); }
+  .role-card:hover .timeline-dot { box-shadow: 0 0 0 7px #d9e4ff; }
+  nav a { position: relative; }
+  nav a::after { content: ""; position: absolute; bottom: -5px; left: 0; right: 0; height: 2px; border-radius: 2px; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+  nav a:hover::after, nav a:focus-visible::after { transform: scaleX(1); }
+}
+@keyframes dot-halo { 0% { transform: scale(.72); box-shadow: 0 0 0 0 #3459df55; } 45% { transform: scale(1.17); box-shadow: 0 0 0 13px #3459df12; } 100% { transform: scale(1); box-shadow: 0 0 0 5px #e1e9ff; } }
+@keyframes evidence-in { from { opacity: .4; transform: scale(.985); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .role-card.revealed .timeline-dot { animation: dot-halo .95s .12s cubic-bezier(.2,.8,.2,1) both; }
+  .evidence-image img { animation: evidence-in .32s ease-out both; }
+  .proof-strip.revealed { animation: rise .65s cubic-bezier(.2,.8,.2,1) both; }
+}
+@media (max-width: 900px) {
+  .nav-shell { gap: 12px; flex-wrap: wrap; }
+  .nav-actions { margin-left: auto; }
+  nav { order: 3; width: 100%; justify-content: space-between; padding-bottom: 8px; gap: 10px; }
+  .nav-shell { padding-top: 10px; }
+  html { scroll-padding-top: 118px; }
+}
+@media (max-width: 620px) {
+  .nav-actions { gap: 5px; }
+  .language-switch { gap: 2px; padding: 2px; }
+  .language-switch button { min-width: 29px; padding: 5px 5px; font-size: 11px; }
+  .nav-actions .nav-cta { padding: 6px 7px; font-size: 11px; gap: 4px; }
+  nav { padding-bottom: 0; font-size: 11px; }
+  .brand { gap: 7px; font-size: 14px; }
+  .brand small { font-size: 8px; }
+}
+@media (max-width: 360px) {
+  .nav-shell { column-gap: 5px; }
+  .brand-mark { width: 30px; height: 34px; }
+  .brand small { letter-spacing: .07em; }
+  .nav-actions .nav-cta { gap: 3px; }
+}
