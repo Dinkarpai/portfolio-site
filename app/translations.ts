@@ -1,6 +1,22 @@
 export type Language = "en" | "fr";
 
 const french: Record<string, string> = {
+  "Built and tested a financial-news sentiment classifier with an interactive FastAPI dashboard, single-headline predictions, batch CSV analysis and downloadable reports.": "Développement et test d’un classificateur de sentiments de l’actualité financière avec un tableau de bord FastAPI interactif, des prédictions individuelles, une analyse CSV par lots et des rapports téléchargeables.",
+  "Trained on 9,543 texts using TF-IDF and class-weighted logistic regression.": "Entraînement sur 9 543 textes avec TF-IDF et régression logistique pondérée par classe.",
+  "Achieved 79.31% accuracy and 0.733 macro F1 on 2,388 held-out validation texts.": "Exactitude de 79,31 % et score F1 macro de 0,733 sur 2 388 textes de validation distincts.",
+  "Validated single predictions and batch reports with eight automated tests.": "Validation des prédictions individuelles et des rapports par lots avec huit tests automatisés.",
+  "Locally tested NLP prototype · evaluated December 31, 2026 · not investment advice.": "Prototype TAL testé localement · évalué le 31 décembre 2026 · aucun conseil en placement.",
+  "Dashboard": "Tableau de bord",
+  "Live local dashboard showing model metrics and a headline prediction.": "Tableau de bord local présentant les mesures du modèle et la prédiction d’un titre.",
+  "Actual local application with 79.31% validation accuracy.": "Application locale réelle avec une exactitude de validation de 79,31 %.",
+  "Batch CSV report showing predicted sentiment for 12 synthetic headlines.": "Rapport CSV par lots présentant les sentiments prédits pour 12 titres synthétiques.",
+  "Actual batch demo · 12 synthetic headlines and downloadable results.": "Démonstration réelle par lots · 12 titres synthétiques et résultats téléchargeables.",
+  "Validation confusion matrix with bearish, bullish and neutral labels.": "Matrice de confusion de validation avec des classes baissière, haussière et neutre.",
+  "Held-out validation confusion matrix · 2,388 texts.": "Matrice de confusion sur 2 388 textes de validation distincts.",
+  "Model evaluation": "Évaluation du modèle",
+  "Validation class distribution and precision, recall and F1 by sentiment.": "Répartition des classes de validation et précision, rappel et score F1 par sentiment.",
+  "Per-class performance and comparison with the majority-class baseline.": "Performance par classe et comparaison avec le modèle de référence de classe majoritaire.",
+  "CSV reporting": "Rapports CSV",
   "IT OPERATIONS · APPLIED AI": "OPÉRATIONS TI · IA APPLIQUÉE",
   "AI Incident Log Analyzer": "Analyseur de journaux d’incidents par IA",
   "Built and tested a machine learning prototype for incident triage. It classifies technical incident descriptions, estimates impact and severity, assigns a suggested priority, and retrieves relevant resolution suggestions. The application supports individual incidents, CSV batches and visual reporting.": "J’ai développé et testé un prototype d’apprentissage automatique pour le triage des incidents. Il classe les descriptions d’incidents techniques, estime leur impact et leur gravité, propose une priorité et suggère des solutions pertinentes. L’application prend en charge les incidents individuels, le traitement par lots CSV et les rapports visuels.",

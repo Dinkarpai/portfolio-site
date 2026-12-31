@@ -71,17 +71,59 @@ const featuredProjects = [
     ]
   },
   {
-    id: "financial-news-sentiment",
-    category: "APPLIED AI · NATURAL LANGUAGE PROCESSING",
-    title: "Financial News Sentiment Analysis",
-    description: "Trained a logistic regression model to classify financial news headlines as positive, neutral or negative. Used TF-IDF text features and class weighting, then evaluated classification results with a validation confusion matrix and class distribution plots.",
-    highlights: ["Prepared text features from a public financial news sentiment dataset.", "Compared predicted labels with validation labels to identify classification errors.", "Visualized class imbalance and model performance as part of the evaluation."],
-    tags: ["Python", "NLP", "TF-IDF", "Logistic Regression", "Matplotlib"],
-    repo: github + "/news-sentiment-analysis-logictic-regmodel",
-    note: "Machine learning experiment · evaluation plots from the repository.",
-    evidence: [
-      { label: "Confusion matrix", src: "/projects/sentiment-confusion-matrix.png", width: 800, height: 600, alt: "Actual validation confusion matrix heatmap with three numerical sentiment labels.", caption: "Original validation confusion matrix from the project repository." },
-      { label: "Class distribution", src: "/projects/sentiment-class-distribution.png", width: 800, height: 600, alt: "Original financial news sentiment class distribution chart.", caption: "Original class distribution plot used to examine data balance." }
+    "id": "financial-news-sentiment",
+    "category": "APPLIED AI · NATURAL LANGUAGE PROCESSING",
+    "title": "Financial News Sentiment Analysis",
+    "description": "Built and tested a financial-news sentiment classifier with an interactive FastAPI dashboard, single-headline predictions, batch CSV analysis and downloadable reports.",
+    "highlights": [
+      "Trained on 9,543 texts using TF-IDF and class-weighted logistic regression.",
+      "Achieved 79.31% accuracy and 0.733 macro F1 on 2,388 held-out validation texts.",
+      "Validated single predictions and batch reports with eight automated tests."
+    ],
+    "tags": [
+      "Python",
+      "NLP",
+      "TF-IDF",
+      "Logistic Regression",
+      "FastAPI",
+      "Matplotlib",
+      "CSV reporting"
+    ],
+    "repo": "https://github.com/Dinkarpai/news-sentiment-analysis-logictic-regmodel",
+    "note": "Locally tested NLP prototype · evaluated December 31, 2026 · not investment advice.",
+    "evidence": [
+      {
+        "label": "Dashboard",
+        "src": "/projects/sentiment-dashboard.png",
+        "width": 2364,
+        "height": 1370,
+        "alt": "Live local dashboard showing model metrics and a headline prediction.",
+        "caption": "Actual local application with 79.31% validation accuracy."
+      },
+      {
+        "label": "Batch analysis",
+        "src": "/projects/sentiment-batch.png",
+        "width": 2364,
+        "height": 1484,
+        "alt": "Batch CSV report showing predicted sentiment for 12 synthetic headlines.",
+        "caption": "Actual batch demo · 12 synthetic headlines and downloadable results."
+      },
+      {
+        "label": "Confusion matrix",
+        "src": "/projects/sentiment-confusion-matrix.png",
+        "width": 1088,
+        "height": 1047,
+        "alt": "Validation confusion matrix with bearish, bullish and neutral labels.",
+        "caption": "Held-out validation confusion matrix · 2,388 texts."
+      },
+      {
+        "label": "Model evaluation",
+        "src": "/projects/sentiment-evaluation.png",
+        "width": 2128,
+        "height": 944,
+        "alt": "Validation class distribution and precision, recall and F1 by sentiment.",
+        "caption": "Per-class performance and comparison with the majority-class baseline."
+      }
     ]
   }
 ] satisfies Array<{ id: string; category: string; title: string; description: string; highlights: string[]; tags: string[]; repo: string; note: string; evidence: Evidence[] }>;
